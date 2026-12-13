@@ -6,7 +6,15 @@ LINE = (
     "like Sunday at home."
 )
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w") as f:
-    f.write(LINE + "\n")
-print(LINE)
+def main() -> None:
+    try:
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE + "\n")
+    except OSError:
+        pass  # stdout still carries the entry if /output is unavailable
+    print(LINE)
+
+
+if __name__ == "__main__":
+    main()
